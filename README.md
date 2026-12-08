@@ -61,7 +61,7 @@ Restart MagicMirror (e.g. `pm2 restart mm` if your process is called mm).
 | showFuelCodes | false | Use E10/B7 instead of Petrol/Diesel |
 | showAttribution | false | Show data provider credit; retain attribution elsewhere if disabled |
 
-Prices are in pence per litre (not labelled on the display). The normal footer is removed; error and API-limit notices remain visible. Missing prices appear as dashes. Colours and averages refer to the returned candidate set, not necessarily all stations in the radius: the provider caps each fuel query at 100. Equal minimum and maximum prices are neutral. Price changes persist until another change is observed. Distances are not driving distances.
+Prices are in pence per litre (not labelled on the display). Error and API-limit notices will remain visible. Missing prices appear as dashes. Colours and averages refer to the returned candidate set, not necessarily all stations in the radius: the provider caps each fuel query at 100. Equal minimum and maximum prices are neutral. Price changes persist until another change is observed. Distances are not driving distances.
 
 For the original detailed layout, set `compactMode: false`, `shortStationNames: false`, `showFuelCodes: false` and `showReportAge: true`. Only station names use ellipsis in compact mode. If the region is too narrow for the fixed columns, reduce `fontSize` or hide a column to avoid overflow.
 

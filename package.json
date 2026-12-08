@@ -1,0 +1,1 @@
+{"name":"mmm-petrolprices","version":"1.5.0","description":"UK local fuel prices for MagicMirror²","author":"TouaregWarrior","license":"MIT","main":"MMM-PetrolPrices.js","engines":{"node":">=20"},"scripts":{"test":"node --test fuel.test.js"}}

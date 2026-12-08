@@ -1,0 +1,33 @@
+.fuel-prices {font-family:'Roboto Condensed',sans-serif;font-weight:300;font-size:20px;line-height:1.2;text-align:left;width:100%;}
+.fuel-prices table {width:100%;border-collapse:collapse;}
+.fuel-prices th,.fuel-prices td {padding:3px 5px;text-align:left;vertical-align:top;font-weight:300;}
+.fuel-prices th {font-size:15px;color:#999;}
+.fuel-prices .fuel-num {text-align:right;white-space:nowrap;}
+.fuel-prices .fuel-cheap {color:#39b54a;}
+.fuel-prices .fuel-expensive {color:#e34b4b;}
+.fuel-prices .fuel-muted,.fuel-prices .fuel-note {color:#888;}
+.fuel-prices .fuel-note {font-size:12px;display:block;margin-top:3px;}
+.fuel-prices td span {font-size:12px;}
+
+.fuel-prices {max-width:100%;min-width:0;box-sizing:border-box;}
+.fuel-prices.fuel-compact table {table-layout:fixed;width:100%;}
+.fuel-prices.fuel-compact th,.fuel-prices.fuel-compact td {padding:2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fuel-prices.fuel-compact th {font-size:.8em;}
+.fuel-prices.fuel-compact .fuel-postcode {font-size:.9em;}
+.fuel-prices.fuel-compact .fuel-note {font-size:10px;margin-top:1px;line-height:1.15;}
+.fuel-prices.fuel-compact td span {font-size:.65em;}
+
+/* Reserve widths at the body font size, not the smaller heading size. */
+.fuel-prices.fuel-compact table {font-size:inherit;}
+.fuel-prices.fuel-compact th {font-size:inherit;}
+.fuel-prices.fuel-compact th.fuel-postcode {width:4.8em;}
+.fuel-prices.fuel-compact th.fuel-distance {width:1.9em;}
+.fuel-prices.fuel-compact th.fuel-price {width:2.8em;}
+.fuel-prices.fuel-compact th,.fuel-prices.fuel-compact td {padding-left:2px;padding-right:2px;}
+.fuel-prices.fuel-compact th:not(.fuel-station),.fuel-prices.fuel-compact td:not(.fuel-station) {overflow:visible;text-overflow:clip;}
+.fuel-prices.fuel-compact td.fuel-price span {display:block;white-space:nowrap;}
+.fuel-prices.fuel-compact td.fuel-postcode {font-size:inherit;}
+
+/* Brighter ordinary text without overriding price or stale-data colours. */
+.fuel-prices {color:#ccc;}
+.fuel-prices th {color:#aaa;}

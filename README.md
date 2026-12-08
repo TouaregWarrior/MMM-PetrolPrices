@@ -2,6 +2,10 @@
 
 A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module by TouaregWarrior displaying UK fuel prices near a postcode. No API key or additional npm dependencies required. Requires Node.js 20+.
 
+## Example
+
+![screenshot](MMM-PetrolPrices.png)
+
 ## Installation
 
 Extract the release into `~/MagicMirror/modules/MMM-PetrolPrices` or, once published, clone the repository:

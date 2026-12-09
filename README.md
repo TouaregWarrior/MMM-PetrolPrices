@@ -20,16 +20,20 @@ Add to the modules array in `config/config.js`:
 ```js
 {
     module: "MMM-PetrolPrices",
-    position: "bottom_right",
+    position: "top_right",
     header: "Local Fuel Prices",
     config: {
-        postcode: "DN1 1AA",
+        postcode: "DN2 5NQ",
+        showStationName: true,
+        shortStationNames: false,
+        compactMode: false,
         fuelType: "both",
         radius: 5,
         maxResults: 5,
         sortFuel: "diesel"
-    }
+        }
 },
+
 ```
 
 Restart MagicMirror (e.g. `pm2 restart mm` if your process is called mm).

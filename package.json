@@ -1,1 +1,27 @@
-{"name":"mmm-petrolprices","version":"1.5.0","description":"UK local fuel prices for MagicMirror²","author":"TouaregWarrior","license":"MIT","main":"MMM-PetrolPrices.js","engines":{"node":">=20"},"scripts":{"test":"node --test fuel.test.js"}}
+{
+  "name": "mmm-petrolprices",
+  "version": "1.5.0",
+  "author": "TouaregWarrior",
+  "description": "Displays local UK petrol and diesel prices on MagicMirror².",
+  "keywords": [
+    "fuel-prices",
+    "petrol",
+    "diesel"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/TouaregWarrior/MMM-PetrolPrices",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TouaregWarrior/MMM-PetrolPrices.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TouaregWarrior/MMM-PetrolPrices/issues"
+  },
+  "main": "MMM-PetrolPrices.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test fuel.test.js"
+  }
+}

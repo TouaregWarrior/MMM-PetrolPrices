@@ -60,14 +60,14 @@ Restart MagicMirror (e.g. `pm2 restart mm` if your process is called mm).
 | excludeRetailers | [] | Case-insensitive name/brand substrings |
 | separateTables | false | Independently ranked fuel tables |
 | compactMode | true | Compact single-line rows |
-| shortStationNames | true | Normalise common retailer brands (including EG On The Move to EG); otherwise use reported brand or name |
+| shortStationNames | true | `true` shortens common brands such as EG On The Move to EG. `false` shows the first two words of the station name. Hover for the full name. |
 | fontSize | null | Automatic 17px compact / 20px detailed; override in pixels |
 | showFuelCodes | false | Use E10/B7 instead of Petrol/Diesel |
 | showAttribution | false | Show data provider credit; retain attribution elsewhere if disabled |
 
 Prices are in pence per litre (not labelled on the display). Error and API-limit notices will remain visible. Missing prices appear as dashes. Colours and averages refer to the returned candidate set, not necessarily all stations in the radius: the provider caps each fuel query at 100. Equal minimum and maximum prices are neutral. Price changes persist until another change is observed. Distances are not driving distances.
 
-For the original detailed layout, set `compactMode: false`, `shortStationNames: false`, `showFuelCodes: false` and `showReportAge: true`. Only station names use ellipsis in compact mode. If the region is too narrow for the fixed columns, reduce `fontSize` or hide a column to avoid overflow.
+For a more detailed layout, set `compactMode: false`, `shortStationNames: false`, `showFuelCodes: false` and `showReportAge: true`. Only station names use ellipsis in compact mode. If the region is too narrow for the fixed columns, reduce `fontSize` or hide a column to avoid overflow.
 
 ## Data and privacy
 
@@ -87,3 +87,15 @@ Restart MagicMirror. For local checks run `npm test` (no install needed).
 Initial implementation based on the published OpenAPI schema. Unit tests use synthetic data; live API and MagicMirror rendering require installation testing. Based on the MagicMirror module template by Dennis Rosenbaum; MIT licence retained.
 
 Compact mode reserves postcode, distance and price widths at the body font size and gives the station name the remaining width. Optional price changes appear below prices.
+
+## Support
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/touaregwarrior)
+
+## License
+
+[MIT](LICENSE)
+
+## Changelog
+
+[Release history](CHANGELOG.md)

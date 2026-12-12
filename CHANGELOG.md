@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.5.1 – 2026-12-12
+
+- Show the first two words of the station name when `shortStationNames` is false. The tooltip keeps the full name.
+
 ## 1.5.0 – 2026-12-08
 
 - Shorten EG On The Move to EG.

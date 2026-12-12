@@ -14,6 +14,10 @@ Module.register('MMM-PetrolPrices',{
   if(!Number.isFinite(stamp.getTime()))return header;
   return `${header} (${stamp.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Europe/London'})})`;
  },
+ stationLabel(s){
+  if(this.config.shortStationNames)return this.shortName(s);
+  return String(s.name||s.brand||"").trim().split(/\s+/,2).join(" ").replace(/[,;]+$/, "");
+ },
  shortName(s){
   const name=String(s.brand||s.name||"").trim();
   const brands=[[/^eg on the move\b/i,"EG"],[/^asda\b/i,"Asda"],[/^jet\b/i,"Jet"],[/^tesco\b/i,"Tesco"],[/^morrisons\b/i,"Morrisons"],[/^sainsbury[’\']?s\b/i,"Sainsbury’s"],[/^shell\b/i,"Shell"],[/^bp\b/i,"BP"],[/^esso\b/i,"Esso"],[/^texaco\b/i,"Texaco"],[/^gulf\b/i,"Gulf"],[/^applegreen\b/i,"Applegreen"]];
@@ -41,7 +45,7 @@ Module.register('MMM-PetrolPrices',{
    if(c.showStationName)add(hr,'th','Station','fuel-station');if(c.showPostcode)add(hr,'th','Postcode','fuel-postcode');if(c.showDistance)add(hr,'th','Mi','fuel-num fuel-distance');for(const f of group)add(hr,'th',labels[f],'fuel-num fuel-price');
    const body=add(table,'tbody',null);
    for(const s of ranked.slice(0,Math.max(1,Math.min(100,Number(c.maxResults)||5)))){
-    const tr=add(body,'tr',null);if(c.showStationName){const cell=add(tr,'td',c.shortStationNames?this.shortName(s):s.name,'fuel-station');cell.title=s.name;}if(c.showPostcode)add(tr,'td',s.postcode,'fuel-postcode');if(c.showDistance)add(tr,'td',s.distance.toFixed(1),'fuel-num fuel-distance');
+    const tr=add(body,'tr',null);if(c.showStationName){const cell=add(tr,'td',this.stationLabel(s),'fuel-station');cell.title=s.name;}if(c.showPostcode)add(tr,'td',s.postcode,'fuel-postcode');if(c.showDistance)add(tr,'td',s.distance.toFixed(1),'fuel-num fuel-distance');
     for(const f of group){const p=s.prices[f],st=stats[f];let cls='fuel-num fuel-price';if(d.stale||p===undefined)cls+=' fuel-muted';else if(c.enableColors&&st.min!==st.max){if(p===st.min)cls+=' fuel-cheap';else if(p===st.max)cls+=' fuel-expensive';}const td=add(tr,'td',p===undefined?'—':p.toFixed(1),cls);const delta=s.changes[f];if(c.showPriceChanges&&delta&&p!==undefined)add(td,'span',` ${delta>0?'↑':'↓'}${Math.abs(delta).toFixed(1)}`,d.stale?'fuel-muted':delta>0?'fuel-expensive':'fuel-cheap');if(c.showReportAge&&p!==undefined)add(td,'small','Reported '+age(s.reported[f]),'fuel-note');}
    }
    if(c.showLocalAverage)add(w,'div',group.map(f=>labels[f]+' avg '+(stats[f].avg===null?'—':stats[f].avg.toFixed(1)+'p')).join(' · '),'fuel-note');

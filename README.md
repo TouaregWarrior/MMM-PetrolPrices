@@ -23,7 +23,7 @@ Add to the modules array in `config/config.js`:
     position: "top_right",
     header: "Local Fuel Prices",
     config: {
-        postcode: "DN2 5NQ",
+        postcode: "DN1 1AB",
         showStationName: true,
         shortStationNames: false,
         compactMode: false,

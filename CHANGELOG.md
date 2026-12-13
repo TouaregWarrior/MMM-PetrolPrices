@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.5.3 – 2026-12-13
+
+- Raise the price arrows to align with the digits and increase their size and weight slightly.
+
+## 1.5.2 – 2026-12-13
+
+- Keep price changes on the same line as prices and show the amount on hover.
+
 ## 1.5.1 – 2026-12-12
 
 - Show the first two words of the station name when `shortStationNames` is false. The tooltip keeps the full name.

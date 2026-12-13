@@ -25,7 +25,8 @@
 .fuel-prices.fuel-compact th.fuel-price {width:2.8em;}
 .fuel-prices.fuel-compact th,.fuel-prices.fuel-compact td {padding-left:2px;padding-right:2px;}
 .fuel-prices.fuel-compact th:not(.fuel-station),.fuel-prices.fuel-compact td:not(.fuel-station) {overflow:visible;text-overflow:clip;}
-.fuel-prices.fuel-compact td.fuel-price span {display:block;white-space:nowrap;}
+.fuel-prices.fuel-compact.fuel-changes th.fuel-price {width:3.65em;}
+.fuel-prices td.fuel-price .fuel-arrow {display:inline-block;font-size:.85em;font-weight:600;line-height:1;margin-right:.15em;vertical-align:baseline;transform:translateY(-.16em);}
 .fuel-prices.fuel-compact td.fuel-postcode {font-size:inherit;}
 
 /* Brighter ordinary text without overriding price or stale-data colours. */

@@ -54,7 +54,7 @@ Restart MagicMirror (e.g. `pm2 restart mm` if your process is called mm).
 | showDistance | true | Show distance in miles |
 | showUpdateTime | true | Show last successful fetch time (UK time, HH:MM:SS) in module header |
 | enableColors | true | Highlight lowest and highest returned prices independently |
-| showPriceChanges | true | Show most recent observed price change in pence |
+| showPriceChanges | true | Show an arrow beside each changed price. Hover over the price for the amount in pence per litre. |
 | showReportAge | false | Show age of individual reported prices |
 | showLocalAverage | false | Average of returned, non-excluded stations |
 | excludeRetailers | [] | Case-insensitive name/brand substrings |
@@ -86,7 +86,7 @@ Restart MagicMirror. For local checks run `npm test` (no install needed).
 
 Initial implementation based on the published OpenAPI schema. Unit tests use synthetic data; live API and MagicMirror rendering require installation testing. Based on the MagicMirror module template by Dennis Rosenbaum; MIT licence retained.
 
-Compact mode reserves postcode, distance and price widths at the body font size and gives the station name the remaining width. Optional price changes appear below prices.
+Compact mode reserves postcode, distance and price widths at the body font size and gives the station name the remaining width. Arrows sit to the left of prices so the decimal points stay aligned.
 
 ## Support
 

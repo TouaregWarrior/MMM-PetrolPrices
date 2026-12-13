@@ -24,7 +24,7 @@ Module.register('MMM-PetrolPrices',{
   return brands.find(([pattern])=>pattern.test(name))?.[1]||name;
  },
  getDom(){
-  const c=this.config,d=this.fuelData,w=document.createElement('div');w.className='fuel-prices'+(c.compactMode?' fuel-compact':'');w.style.fontSize=(Math.max(10,Math.min(32,Number(c.fontSize)||(c.compactMode?17:20))))+'px';
+  const c=this.config,d=this.fuelData,w=document.createElement('div');w.className='fuel-prices'+(c.compactMode?' fuel-compact':'');if(c.showPriceChanges)w.classList.add('fuel-changes');w.style.fontSize=(Math.max(10,Math.min(32,Number(c.fontSize)||(c.compactMode?17:20))))+'px';
   const add=(parent,tag,text,cls)=>{const el=document.createElement(tag);if(text!==null)el.textContent=text;if(cls)el.className=cls;parent.appendChild(el);return el;};
   if(!d){add(w,'div','Loading fuel prices…','fuel-note');return w;}
   if(d.error)add(w,'div',d.rows?'Cached prices – '+d.error:d.error,'fuel-note');
@@ -46,7 +46,13 @@ Module.register('MMM-PetrolPrices',{
    const body=add(table,'tbody',null);
    for(const s of ranked.slice(0,Math.max(1,Math.min(100,Number(c.maxResults)||5)))){
     const tr=add(body,'tr',null);if(c.showStationName){const cell=add(tr,'td',this.stationLabel(s),'fuel-station');cell.title=s.name;}if(c.showPostcode)add(tr,'td',s.postcode,'fuel-postcode');if(c.showDistance)add(tr,'td',s.distance.toFixed(1),'fuel-num fuel-distance');
-    for(const f of group){const p=s.prices[f],st=stats[f];let cls='fuel-num fuel-price';if(d.stale||p===undefined)cls+=' fuel-muted';else if(c.enableColors&&st.min!==st.max){if(p===st.min)cls+=' fuel-cheap';else if(p===st.max)cls+=' fuel-expensive';}const td=add(tr,'td',p===undefined?'—':p.toFixed(1),cls);const delta=s.changes[f];if(c.showPriceChanges&&delta&&p!==undefined)add(td,'span',` ${delta>0?'↑':'↓'}${Math.abs(delta).toFixed(1)}`,d.stale?'fuel-muted':delta>0?'fuel-expensive':'fuel-cheap');if(c.showReportAge&&p!==undefined)add(td,'small','Reported '+age(s.reported[f]),'fuel-note');}
+    for(const f of group){const p=s.prices[f],st=stats[f];let cls='fuel-num fuel-price';if(d.stale||p===undefined)cls+=' fuel-muted';else if(c.enableColors&&st.min!==st.max){if(p===st.min)cls+=' fuel-cheap';else if(p===st.max)cls+=' fuel-expensive';}const td=add(tr,'td',p===undefined?'—':p.toFixed(1),cls);const delta=s.changes[f];if(c.showPriceChanges&&delta&&p!==undefined){
+     const colour=d.stale||!c.enableColors?'fuel-muted':delta>0?'fuel-expensive':'fuel-cheap';
+     const arrow=add(td,'span',delta>0?'↑':'↓','fuel-arrow '+colour);
+     td.prepend(arrow);
+     td.title=(delta>0?'Up ':'Down ')+Math.abs(delta).toFixed(1)+'p per litre';
+    }
+    if(c.showReportAge&&p!==undefined)add(td,'small','Reported '+age(s.reported[f]),'fuel-note');}
    }
    if(c.showLocalAverage)add(w,'div',group.map(f=>labels[f]+' avg '+(stats[f].avg===null?'—':stats[f].avg.toFixed(1)+'p')).join(' · '),'fuel-note');
   }

@@ -15,6 +15,8 @@ cd ~/MagicMirror/modules
 git clone https://github.com/TouaregWarrior/MMM-PetrolPrices.git
 ```
 
+## Configuration
+
 Add to the modules array in `config/config.js`:
 
 ```js
